@@ -9,6 +9,10 @@ vi.mock('../module/terminal/ProjectReadPage', () => ({
 	default: () => <div data-testid="project-read-page">project read</div>,
 }));
 
+vi.mock('../module/studio/StudioPage', () => ({
+	default: () => <div data-testid="studio-page">studio</div>,
+}));
+
 import App from '../app';
 
 afterEach(() => {
@@ -25,6 +29,12 @@ describe('App routing', () => {
 		window.history.pushState({}, '', '/work/view/some-project');
 		render(<App />);
 		expect(screen.getByTestId('project-read-page')).toBeInTheDocument();
+	});
+
+	it('renders StudioPage at /studio', () => {
+		window.history.pushState({}, '', '/studio');
+		render(<App />);
+		expect(screen.getByTestId('studio-page')).toBeInTheDocument();
 	});
 
 	it('does not render the dashboard for a previously-existing route like /about', () => {
