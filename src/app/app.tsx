@@ -1,6 +1,7 @@
 import {lazy, Suspense} from 'react';
 import {BrowserRouter, Route, Routes as Router} from 'react-router-dom';
 import TerminalDashboardPage from './module/dashboard/TerminalDashboardPage';
+import StudioPage from './module/studio/StudioPage';
 import ProjectReadPage from './module/terminal/ProjectReadPage';
 
 // Lazy + code-split: the CMS module graph is dev-only tooling with its own
@@ -13,6 +14,7 @@ export default function App() {
 		<BrowserRouter>
 			<Router>
 				<Route index element={<TerminalDashboardPage />} />
+				<Route path="studio" element={<StudioPage />} />
 				<Route path="work/view/:title" element={<ProjectReadPage />} />
 				{import.meta.env.DEV && (
 					<Route

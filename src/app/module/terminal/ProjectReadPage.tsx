@@ -1,5 +1,5 @@
 import {useState, type ReactNode} from 'react'
-import {Link, useSearchParams} from 'react-router-dom'
+import {Link, useLocation, useSearchParams} from 'react-router-dom'
 import {MarkDownComponent, ImageLightbox} from '@/app/_components/readPage/readingPage'
 import {ImageCarousel} from '@/app/_components/readPage/ImageCarousel'
 import {ScrollToTopButton} from '@/app/_components/readPage/ScrollToTopButton'
@@ -23,6 +23,8 @@ function BareChrome({children}: {children: ReactNode}) {
 
 export default function ProjectReadPage() {
 	const [searchParams] = useSearchParams()
+	const location = useLocation()
+	const backTo = location.state?.from === '/studio' ? '/studio' : '/'
 	const id = searchParams.get('id') ?? ''
 	const [lightbox, setLightbox] = useState<string | null>(null)
 	const [carouselIndex, setCarouselIndex] = useState(0)
@@ -61,8 +63,8 @@ export default function ProjectReadPage() {
 
 	return (
 		<BareChrome>
-			<Link to="/" className="backlink">
-				<span className="ar">←</span> back to /
+			<Link to={backTo} className="backlink">
+				<span className="ar">←</span> back to {backTo}
 			</Link>
 
 			<div className="ahead">
@@ -118,6 +120,7 @@ export default function ProjectReadPage() {
 							<Link
 								className="pv"
 								to={`/work/view/${slugify(prev.name)}?id=${prev.id}`}
+								state={location.state}
 							>
 								<span className="dir">← previous</span>
 								<span className="ttl">{prev.name}</span>
@@ -129,6 +132,7 @@ export default function ProjectReadPage() {
 							<Link
 								className="nx"
 								to={`/work/view/${slugify(next.name)}?id=${next.id}`}
+								state={location.state}
 							>
 								<span className="dir">next →</span>
 								<span className="ttl">{next.name}</span>
