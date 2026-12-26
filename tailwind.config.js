@@ -1,68 +1,48 @@
-/* eslint-disable no-undef */
+const color = (name) => `var(--${name})`;
+
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-	darkMode: ['class'],
-	content: [
-		'./pages/**/*.{ts,tsx}',
-		'./components/**/*.{ts,tsx}',
-		'./app/**/*.{ts,tsx}',
-		'./src/**/*.{ts,tsx}',
-	],
-	prefix: '',
+export default {
+	content: ['./index.html', './src/**/*.{ts,tsx}'],
 	theme: {
-		container: {
-			center: 'true',
-			padding: '2rem',
-			screens: {
-				'2xl': '1400px',
-			},
+		screens: {sm: '480px', md: '768px', lg: '1200px'},
+		colors: {
+			transparent: 'transparent',
+			current: 'currentColor',
+			background: color('background'),
+			text: color('text'),
+			'text-muted': color('text-muted'),
+			line: color('line'),
+			'image-empty': color('image-empty'),
+			grid: color('grid'),
+			available: color('available'),
+			tech: color('tech'),
+			art: color('art'),
+			software: color('software'),
+			contact: color('contact'),
 		},
-		extend: {
-			keyframes: {
-				'accordion-down': {
-					from: {
-						height: '0',
-					},
-					to: {
-						height: 'var(--radix-accordion-content-height)',
-					},
-				},
-				'accordion-up': {
-					from: {
-						height: 'var(--radix-accordion-content-height)',
-					},
-					to: {
-						height: '0',
-					},
-				},
-				'accordion-down': {
-					from: {
-						height: '0',
-					},
-					to: {
-						height: 'var(--radix-accordion-content-height)',
-					},
-				},
-				'accordion-up': {
-					from: {
-						height: 'var(--radix-accordion-content-height)',
-					},
-					to: {
-						height: '0',
-					},
-				},
-			},
-			animation: {
-				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out',
-				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out',
-			},
+		fontFamily: {
+			sans: ['"Host Grotesk Variable"', 'system-ui', 'sans-serif'],
+		},
+		fontSize: {
+			small: ['16px', {lineHeight: '1.45'}],
+			title: [
+				'18px',
+				{lineHeight: '1.4', letterSpacing: '-0.003em', fontWeight: '500'},
+			],
+			body: ['18px', {lineHeight: '1.5'}],
+			heading: [
+				'32px',
+				{lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '500'},
+			],
+			'display-small': [
+				'40px',
+				{lineHeight: '1.1', letterSpacing: '-0.025em', fontWeight: '500'},
+			],
+			display: [
+				'72px',
+				{lineHeight: '1.06', letterSpacing: '-0.03em', fontWeight: '500'},
+			],
 		},
 	},
-	plugins: [
-		require('tailwindcss-animate'),
-		require('@tailwindcss/typography'),
-		require('tailwind-scrollbar'),
-	],
+	plugins: [],
 };

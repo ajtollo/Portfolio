@@ -1,0 +1,28 @@
+const PATHS = {
+	left: 'M16 10H4M4 10l5-5M4 10l5 5',
+	right: 'M4 10h12M16 10l-5-5M16 10l-5 5',
+	up: 'M10 16V4M10 4 5 9M10 4l5 5',
+};
+
+export const Arrow = ({
+	to,
+	className = '',
+}: {
+	to: keyof typeof PATHS;
+	className?: string;
+}) => (
+	<svg
+		width="20"
+		height="20"
+		viewBox="0 0 20 20"
+		fill="none"
+		stroke="currentColor"
+		strokeWidth="1.6"
+		strokeLinecap="round"
+		strokeLinejoin="round"
+		aria-hidden="true"
+		className={`shrink-0 ${className}`}
+	>
+		<path d={PATHS[to]} />
+	</svg>
+);
