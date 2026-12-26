@@ -1,145 +1,55 @@
-import {defineConfig, type Plugin} from 'vite';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import path from 'node:path';
 import react from '@vitejs/plugin-react-swc';
-import path from 'path';
-import fs from 'fs';
-import dotenv from 'dotenv';
-dotenv.config();
+import type {Plugin} from 'vite';
+import {defineConfig} from 'vitest/config';
+import {works} from './src/data/works';
+import {allMeta, homeMeta, metaHtml, notFoundMeta} from './src/lib/meta';
 
-const CMS_LOCAL_SECTIONS = [
-	'projects',
-	'about',
-	'journey',
-	'services',
-	'profile',
-] as const;
+const MARKER = '<!--page-meta-->';
 
-// Dev-only local CMS write endpoints. Registered only while running `vite dev` —
-// never present in a production build, since configureServer only runs for the dev server.
-function cmsLocalWritePlugin(): Plugin {
+/**
+ * Writes one small HTML file per page with its own title and share preview,
+ * because the apps that show previews do not run JavaScript. 404.html is what
+ * Vercel serves for an address that does not exist.
+ */
+const pageMeta = (): Plugin => {
+	let outDir = 'dist';
+	let building = false;
 	return {
-		name: 'cms-local-write',
-		configureServer(server) {
-			server.middlewares.use(async (req, res, next) => {
-				if (!req.url?.startsWith('/__cms/')) return next();
-
-				if (req.method === 'GET' && req.url.startsWith('/__cms/data/')) {
-					const section = req.url.slice('/__cms/data/'.length);
-					if (
-						!CMS_LOCAL_SECTIONS.includes(
-							section as (typeof CMS_LOCAL_SECTIONS)[number],
-						)
-					) {
-						res.statusCode = 400;
-						res.end('Unknown section');
-						return;
-					}
-					const filePath = path.resolve(
-						__dirname,
-						'src/data',
-						`${section}.json`,
-					);
-					res.statusCode = 200;
-					res.setHeader('Content-Type', 'application/json');
-					res.setHeader('Cache-Control', 'no-store');
-					res.end(fs.readFileSync(filePath, 'utf-8'));
-					return;
-				}
-
-				if (req.method !== 'POST') return next();
-
-				const chunks: Buffer[] = [];
-				for await (const chunk of req) chunks.push(chunk as Buffer);
-				const body = Buffer.concat(chunks).toString('utf-8');
-
-				try {
-					if (req.url.startsWith('/__cms/save/')) {
-						const section = req.url.slice('/__cms/save/'.length);
-						if (
-							!CMS_LOCAL_SECTIONS.includes(
-								section as (typeof CMS_LOCAL_SECTIONS)[number],
-							)
-						) {
-							res.statusCode = 400;
-							res.end('Unknown section');
-							return;
-						}
-						const data = JSON.parse(body);
-						const filePath = path.resolve(
-							__dirname,
-							'src/data',
-							`${section}.json`,
-						);
-						fs.writeFileSync(
-							filePath,
-							JSON.stringify(data, null, '\t') + '\n',
-							'utf-8',
-						);
-						res.statusCode = 200;
-						res.setHeader('Content-Type', 'application/json');
-						res.end(JSON.stringify({ok: true}));
-						return;
-					}
-
-					if (req.url === '/__cms/upload-image') {
-						const {section, slug, filename, dataBase64} = JSON.parse(body);
-						if (!CMS_LOCAL_SECTIONS.includes(section)) {
-							res.statusCode = 400;
-							res.end('Unknown section');
-							return;
-						}
-						const safeSlug = String(slug || 'misc').replace(/[^a-z0-9-]/gi, '');
-						const safeFilename = String(filename || 'image').replace(
-							/[^a-zA-Z0-9._-]/g,
-							'',
-						);
-						const dir = path.resolve(
-							__dirname,
-							'public/img',
-							section,
-							safeSlug,
-						);
-						fs.mkdirSync(dir, {recursive: true});
-						const uniqueName = `${Date.now()}-${safeFilename}`;
-						fs.writeFileSync(
-							path.join(dir, uniqueName),
-							Buffer.from(dataBase64, 'base64'),
-						);
-						res.statusCode = 200;
-						res.setHeader('Content-Type', 'application/json');
-						res.end(
-							JSON.stringify({
-								url: `/img/${section}/${safeSlug}/${uniqueName}`,
-							}),
-						);
-						return;
-					}
-
-					next();
-				} catch (err) {
-					res.statusCode = 500;
-					res.end(String(err));
-				}
-			});
+		name: 'page-meta',
+		configResolved(config) {
+			outDir = path.resolve(config.root, config.build.outDir);
+			building = config.command === 'build';
+		},
+		transformIndexHtml: {
+			order: 'pre',
+			handler: (html, context) =>
+				context.server ? html.replace(MARKER, metaHtml(homeMeta)) : html,
+		},
+		closeBundle() {
+			if (!building) return;
+			const template = readFileSync(path.join(outDir, 'index.html'), 'utf8');
+			if (!template.includes(MARKER))
+				throw new Error('index.html has lost its page-meta marker');
+			for (const meta of [...allMeta(works), notFoundMeta]) {
+				const name = meta.path === '/' ? 'index' : meta.path.slice(1);
+				const file = path.join(outDir, `${name}.html`);
+				mkdirSync(path.dirname(file), {recursive: true});
+				writeFileSync(
+					file,
+					template.replace(MARKER, () => metaHtml(meta)),
+				);
+			}
 		},
 	};
-}
+};
 
-// https://vitejs.dev/config/
-export default defineConfig({
-	plugins: [react(), cmsLocalWritePlugin()],
-	resolve: {
-		alias: {
-			'@': path.resolve(__dirname, './src'),
-		},
-	},
-
-	define: {
-		'process.env.VITE_TOKEN': JSON.stringify(process.env.VITE_TOKEN),
-	},
-
+export default defineConfig(({mode}) => ({
+	plugins: [react(), ...(mode === 'test' ? [] : [pageMeta()])],
 	test: {
 		environment: 'jsdom',
 		globals: true,
 		setupFiles: ['./src/test-setup.ts'],
 	},
-});
+}));

@@ -1,8 +1,31 @@
 {
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "69d20d2589ff6f86c089066b"}], "destination": "/works/keep-track", "permanent": true},
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "69d2b6e3ee5838c812c5bb6e"}], "destination": "/works/ctrl-zed", "permanent": true},
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "69d2b56ca2a3fae53640da33"}], "destination": "/works/samahan-systems", "permanent": true},
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "69d0cc83037a53a93b125499"}], "destination": "/works/ari-connect", "permanent": true},
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "sprite-noelle"}], "destination": "/works/noelle", "permanent": true},
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "sprite-ayaka-splash-art"}], "destination": "/works/ayaka", "permanent": true},
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "access-mascot-merlin"}], "destination": "/works/merlin", "permanent": true},
+    {"source": "/work/view/:title", "has": [{"type": "query", "key": "id", "value": "yae-miko-illustration"}], "destination": "/works/yae-miko", "permanent": true},
+    {"source": "/work/:path*", "destination": "/works", "permanent": true},
+    {"source": "/projects/:path*", "destination": "/works", "permanent": true},
+    {"source": "/studio", "destination": "/works", "permanent": true},
+    {"source": "/progress/:path*", "destination": "/works", "permanent": true},
+    {"source": "/progress-report", "destination": "/works", "permanent": true},
+    {"source": "/experiences", "destination": "/#experience", "permanent": true},
+    {"source": "/certifications", "destination": "/#experience", "permanent": true},
+    {"source": "/recommendations", "destination": "/#experience", "permanent": true},
+    {"source": "/services", "destination": "/#contact", "permanent": true},
+    {"source": "/guest-book", "destination": "/#contact", "permanent": true},
+    {"source": "/guest-chat", "destination": "/#contact", "permanent": true},
+    {"source": "/about/:path*", "destination": "/", "permanent": true},
+    {"source": "/skillset", "destination": "/", "permanent": true},
+    {"source": "/blogs/:path*", "destination": "/", "permanent": true},
+    {"source": "/posts/:path*", "destination": "/", "permanent": true},
+    {"source": "/sandbox", "destination": "/", "permanent": true},
+    {"source": "/cms/:path*", "destination": "/", "permanent": true}
   ]
 }

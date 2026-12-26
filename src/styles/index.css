@@ -1,0 +1,246 @@
+@import '@fontsource-variable/host-grotesk/wght.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colours from the "Portfolio Minimal" collection in Figma. */
+:root {
+	color-scheme: dark;
+	--background: #121314;
+	--background-clear: #12131400;
+	--text: #f2f2f0;
+	--text-muted: #a0a1a4;
+	--line: #2c2d30;
+	--image-empty: #1c1d1f;
+	--grid: #222326;
+	--available: #5ccb7f;
+	--tech: #ffa63d;
+	--art: #ff8fb5;
+	--software: #35d6e6;
+	--contact: #9a8cff;
+	--starfall: #ffa63d;
+	--yae-miko: #ff8fb5;
+	--ctrl-zed: #35d6e6;
+	--twin-moons: #f0806a;
+	--keep-track: #9a8cff;
+	--settee: #d69a6e;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+	--background: #f5f5f4;
+	--background-clear: #f5f5f400;
+	--text: #17181a;
+	--text-muted: #5f6166;
+	--line: #dcdcda;
+	--image-empty: #e7e7e5;
+	--grid: #e4e4e1;
+	--available: #2e9e54;
+	--tech: #a85b00;
+	--art: #c2346f;
+	--software: #00798a;
+	--contact: #5b45d6;
+	--starfall: #a85b00;
+	--yae-miko: #c2346f;
+	--ctrl-zed: #00798a;
+	--twin-moons: #b8442e;
+	--keep-track: #5b45d6;
+	--settee: #8f5426;
+}
+
+@layer base {
+	html {
+		background: var(--background);
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		@apply bg-background font-sans text-small text-text antialiased;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--tech);
+		outline-offset: 4px;
+	}
+
+	main:focus,
+	section:focus {
+		outline: none;
+	}
+}
+
+@layer components {
+	/* Page column: 1440 px wide at most, with the design's side margins. */
+	.page {
+		@apply relative mx-auto w-full max-w-[1440px] px-5 md:px-12 lg:px-28;
+	}
+
+	/* Where the vertical grid lines sit. */
+	.grid-box {
+		@apply pointer-events-none absolute inset-y-0 left-1/2 w-[calc(100%-16px)] max-w-[1264px] -translate-x-1/2 md:w-[calc(100%-48px)] lg:w-[calc(100%-176px)];
+	}
+
+	.text-link {
+		@apply underline decoration-1 underline-offset-[3px] transition-colors hover:text-tech;
+	}
+
+	.quiet-link {
+		@apply transition-colors hover:text-tech;
+	}
+
+	.button {
+		@apply inline-flex items-center justify-center rounded-lg border border-line bg-background px-5 py-3 text-small text-text transition hover:border-text-muted active:scale-95;
+	}
+
+	.button-main {
+		@apply border-tech bg-tech text-background hover:border-text hover:bg-text;
+	}
+
+	.field {
+		@apply w-full rounded-lg border border-line bg-background px-4 py-3 text-small text-text placeholder:text-text-muted hover:border-text-muted;
+	}
+}
+
+@layer components {
+	.reveal {
+		opacity: 0;
+		transform: translateY(28px);
+		transition:
+			opacity 0.6s ease-out var(--delay, 0ms),
+			transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms);
+	}
+
+	.reveal.seen {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* The grid draws itself: the line grows, then the crosses turn into place. */
+	.grid-row::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--grid);
+		transform: scaleX(0);
+		transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.grid-mark {
+		opacity: 0;
+		transform: rotate(-180deg) scale(0);
+		transition:
+			opacity 0.3s ease-out var(--delay),
+			transform 0.8s cubic-bezier(0.3, 1.5, 0.6, 1) var(--delay);
+	}
+
+	.grid-row.seen::before,
+	.grid-row.seen .grid-mark {
+		opacity: 1;
+		transform: none;
+	}
+
+	.word {
+		display: inline-block;
+		animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms)
+			backwards;
+	}
+
+	.page-in {
+		animation: fade 0.35s ease-out backwards;
+	}
+
+	.caption-even {
+		animation: caption-even 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	}
+
+	.caption-odd {
+		animation: caption-odd 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	}
+
+	.bar-in {
+		animation: bar-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
+	}
+
+	.pulse::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: inherit;
+		animation: pulse 2.4s ease-out infinite;
+	}
+
+	/* The carousel moves on when this animation ends. */
+	.carousel-timer {
+		transform-origin: left;
+		animation: fill 5s linear both;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(0.5em) rotate(2deg);
+	}
+}
+
+@keyframes caption-even {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@keyframes caption-odd {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes bar-in {
+	from {
+		transform: translateY(110%);
+	}
+}
+
+@keyframes pulse {
+	from {
+		opacity: 0.7;
+	}
+
+	70%,
+	to {
+		opacity: 0;
+		transform: scale(3);
+	}
+}
+
+@keyframes fill {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pulse::after {
+		display: none;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+		transition-delay: 0ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

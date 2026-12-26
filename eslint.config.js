@@ -5,9 +5,10 @@ import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 import eslintConfigPrettier from 'eslint-config-prettier';
 
 export default [
+	{ignores: ['dist/', 'node_modules/']},
 	{
 		files: ['**/*.{js,mjs,cjs,ts,jsx,tsx}'],
-		ignores: ['src/components/ui/'], // Use "ignores" to specify files and directories to ignore
+		ignores: [],
 	},
 	{languageOptions: {globals: globals.browser}},
 	...tseslint.configs.recommended,
