@@ -1,14 +1,16 @@
 const PATHS = {
 	left: 'M16 10H4M4 10l5-5M4 10l5 5',
 	right: 'M4 10h12M16 10l-5-5M16 10l-5 5',
+	pause: 'M7.5 5v10M12.5 5v10',
+	play: 'M7 4.5v11l8.5-5.5z',
 	up: 'M10 16V4M10 4 5 9M10 4l5 5',
 };
 
-export const Arrow = ({
-	to,
+export const Icon = ({
+	name,
 	className = '',
 }: {
-	to: keyof typeof PATHS;
+	name: keyof typeof PATHS;
 	className?: string;
 }) => (
 	<svg
@@ -23,6 +25,14 @@ export const Arrow = ({
 		aria-hidden="true"
 		className={`shrink-0 ${className}`}
 	>
-		<path d={PATHS[to]} />
+		<path d={PATHS[name]} />
 	</svg>
 );
+
+export const Arrow = ({
+	to,
+	className,
+}: {
+	to: 'left' | 'right' | 'up';
+	className?: string;
+}) => <Icon name={to} className={className} />;

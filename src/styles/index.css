@@ -90,7 +90,7 @@
 	}
 
 	.button {
-		@apply inline-flex items-center justify-center rounded-lg border border-line bg-background px-5 py-3 text-small text-text transition-colors hover:border-text-muted;
+		@apply inline-flex items-center justify-center rounded-lg border border-line bg-background px-5 py-3 text-small text-text transition hover:border-text-muted active:scale-95;
 	}
 
 	.button-main {
@@ -102,11 +102,144 @@
 	}
 }
 
+@layer components {
+	.reveal {
+		opacity: 0;
+		transform: translateY(28px);
+		transition:
+			opacity 0.6s ease-out var(--delay, 0ms),
+			transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--delay, 0ms);
+	}
+
+	.reveal.seen {
+		opacity: 1;
+		transform: none;
+	}
+
+	/* The grid draws itself: the line grows, then the crosses turn into place. */
+	.grid-row::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--grid);
+		transform: scaleX(0);
+		transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.grid-mark {
+		opacity: 0;
+		transform: rotate(-180deg) scale(0);
+		transition:
+			opacity 0.3s ease-out var(--delay),
+			transform 0.8s cubic-bezier(0.3, 1.5, 0.6, 1) var(--delay);
+	}
+
+	.grid-row.seen::before,
+	.grid-row.seen .grid-mark {
+		opacity: 1;
+		transform: none;
+	}
+
+	.word {
+		display: inline-block;
+		animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 45ms)
+			backwards;
+	}
+
+	.page-in {
+		animation: fade 0.35s ease-out backwards;
+	}
+
+	.caption-even {
+		animation: caption-even 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	}
+
+	.caption-odd {
+		animation: caption-odd 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	}
+
+	.bar-in {
+		animation: bar-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
+	}
+
+	.pulse::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: inherit;
+		animation: pulse 2.4s ease-out infinite;
+	}
+
+	/* The carousel moves on when this animation ends. */
+	.carousel-timer {
+		transform-origin: left;
+		animation: fill 5s linear both;
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(0.5em) rotate(2deg);
+	}
+}
+
+@keyframes caption-even {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@keyframes caption-odd {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes bar-in {
+	from {
+		transform: translateY(110%);
+	}
+}
+
+@keyframes pulse {
+	from {
+		opacity: 0.7;
+	}
+
+	70%,
+	to {
+		opacity: 0;
+		transform: scale(3);
+	}
+}
+
+@keyframes fill {
+	from {
+		transform: scaleX(0);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	.pulse::after {
+		display: none;
+	}
+
 	*,
 	*::before,
 	*::after {
 		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+		transition-delay: 0ms !important;
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}

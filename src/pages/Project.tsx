@@ -2,6 +2,7 @@ import {useMemo, type CSSProperties} from 'react';
 import {Link, useParams} from 'react-router-dom';
 import {BackLink} from '../components/BackLink';
 import {GridRow} from '../components/GridLines';
+import {Reveal} from '../components/Reveal';
 import {WorkPicture} from '../components/WorkPicture';
 import {MAILTO} from '../data/links';
 import {tagById} from '../data/tags';
@@ -26,7 +27,7 @@ const SIZES = {
 const GalleryPicture = ({item, eager}: {item: GalleryItem; eager: boolean}) => {
 	if (item.backing)
 		return (
-			<div className="col-span-2 rounded-lg lg:col-span-4 lg:bg-image-empty lg:p-12">
+			<div className="rounded-lg lg:bg-image-empty lg:p-12">
 				<WorkPicture
 					picture={item}
 					sizes={`(min-width: ${item.backing + 100}px) ${item.backing}px, 92vw`}
@@ -42,7 +43,7 @@ const GalleryPicture = ({item, eager}: {item: GalleryItem; eager: boolean}) => {
 			picture={item}
 			sizes={SIZES[item.span]}
 			eager={eager}
-			className={`aspect-[--small] h-auto w-full rounded-lg bg-image-empty object-cover lg:aspect-[--wide] ${SPANS[item.span]}`}
+			className={`aspect-[--small] h-auto w-full rounded-lg bg-image-empty object-cover lg:aspect-[--wide]`}
 			style={
 				{
 					'--small': item.mobileRatio ?? own,
@@ -97,7 +98,12 @@ const ProjectPage = ({work, next}: {work: Work; next: Work}) => {
 					</dl>
 					<div className="mt-8 grid grid-cols-2 gap-4 lg:mt-14 lg:grid-cols-4 lg:gap-12">
 						{work.gallery.map((item, index) => (
-							<GalleryPicture key={item.src} item={item} eager={index === 0} />
+							<Reveal
+								key={item.src}
+								className={item.backing ? SPANS[4] : SPANS[item.span]}
+							>
+								<GalleryPicture item={item} eager={index === 0} />
+							</Reveal>
 						))}
 					</div>
 				</div>
@@ -118,24 +124,36 @@ const ProjectPage = ({work, next}: {work: Work; next: Work}) => {
 							picture={next.cover}
 							alt=""
 							sizes="200px"
-							className="h-20 w-28 shrink-0 rounded bg-image-empty object-cover lg:h-32 lg:w-[200px]"
+							className="h-20 w-28 shrink-0 rounded bg-image-empty object-cover transition-transform duration-500 group-hover:scale-105 lg:h-32 lg:w-[200px]"
 						/>
 						<span className="flex flex-col gap-1.5">
 							<span className="text-text-muted">
-								Next project <span aria-hidden="true">&nbsp;→</span>
+								Next project{' '}
+								<span
+									className="ml-1 inline-block transition-transform group-hover:translate-x-1.5"
+									aria-hidden="true"
+								>
+									→
+								</span>
 							</span>
 							<span className="text-title lg:text-heading">{next.title}</span>
 						</span>
 					</Link>
 					<a
 						href={MAILTO}
-						className="flex min-h-[120px] flex-col justify-center gap-1.5 rounded-lg bg-tech p-4 text-background transition-colors hover:bg-text lg:min-h-[176px] lg:px-6"
+						className="group flex min-h-[120px] flex-col justify-center gap-1.5 rounded-lg bg-tech p-4 text-background transition-colors hover:bg-text lg:min-h-[176px] lg:px-6"
 					>
 						<span className="text-title lg:text-heading">
 							Want something like this?
 						</span>
 						<span>
-							Get in touch <span aria-hidden="true">&nbsp;→</span>
+							Get in touch{' '}
+							<span
+								className="ml-1 inline-block transition-transform group-hover:translate-x-1.5"
+								aria-hidden="true"
+							>
+								→
+							</span>
 						</span>
 					</a>
 				</div>

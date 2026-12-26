@@ -45,9 +45,12 @@ export const PageFrame = () => (
 			type="button"
 			onClick={backToTop}
 			aria-label="Back to top"
-			className="fixed bottom-6 left-5 z-20 flex size-12 items-center justify-center rounded-full border border-line bg-background text-tech transition-colors hover:border-tech"
+			className="group fixed bottom-6 left-5 z-20 flex size-12 items-center justify-center rounded-full border border-line bg-background text-tech transition-colors hover:border-tech"
 		>
-			<Arrow to="up" />
+			<Arrow
+				to="up"
+				className="transition-transform group-hover:-translate-y-1"
+			/>
 		</button>
 	</div>
 );

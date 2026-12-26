@@ -1,5 +1,5 @@
 import {fireEvent, screen, within} from '@testing-library/react';
-import {beforeEach, describe, expect, it} from 'vitest';
+import {beforeEach, describe, expect, it, vi} from 'vitest';
 import {selectedWorks, works} from '../data/works';
 import {placeSlides, slideOffset, wrap} from '../lib/carousel';
 import {renderPage} from './render';
@@ -89,4 +89,47 @@ describe('carousel on the home page', () => {
 		expect(reachable).toHaveLength(1);
 		expect(reachable[0]).toHaveAttribute('data-offset', '0');
 	});
+
+	const timer = () => carousel.queryByTestId('carousel-timer');
+	// jsdom has no animations, so React listens for the older event name there.
+	const timeUp = () =>
+		fireEvent(timer()!, new Event('webkitAnimationEnd', {bubbles: true}));
+
+	it('moves on by itself when the time is up, and loops', () => {
+		for (let i = 0; i < selected.length; i++) timeUp();
+		expect(current()).toBe(selected[0].title);
+		timeUp();
+		expect(current()).toBe(selected[1].title);
+	});
+
+	it('waits while the mouse is on the pictures', () => {
+		const slide = element.querySelector('[data-offset="0"]')!;
+		expect(timer()).toHaveStyle({animationPlayState: 'running'});
+		fireEvent.pointerOver(slide, {pointerType: 'mouse'});
+		expect(timer()).toHaveStyle({animationPlayState: 'paused'});
+		fireEvent.pointerOut(slide, {pointerType: 'mouse'});
+		expect(timer()).toHaveStyle({animationPlayState: 'running'});
+	});
+
+	it('stops with the pause button and starts again', () => {
+		fireEvent.click(carousel.getByRole('button', {name: 'Pause the slides'}));
+		expect(timer()).toBeNull();
+		fireEvent.click(carousel.getByRole('button', {name: 'Play the slides'}));
+		expect(timer()).not.toBeNull();
+	});
+});
+
+it('never moves by itself for people who ask for less motion', () => {
+	const media = vi.spyOn(window, 'matchMedia').mockImplementation(
+		(query) =>
+			({
+				matches: query.includes('reduced-motion'),
+				addEventListener() {},
+				removeEventListener() {},
+			}) as unknown as MediaQueryList,
+	);
+	renderPage('/');
+	expect(screen.queryByTestId('carousel-timer')).toBeNull();
+	expect(screen.queryByRole('button', {name: 'Pause the slides'})).toBeNull();
+	media.mockRestore();
 });

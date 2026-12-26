@@ -9,6 +9,18 @@ class FakeResizeObserver {
 	disconnect() {}
 }
 vi.stubGlobal('ResizeObserver', FakeResizeObserver);
+/** Everything counts as on screen. */
+class FakeIntersectionObserver extends FakeResizeObserver {
+	constructor(
+		private callback: (entries: {isIntersecting: boolean}[]) => void,
+	) {
+		super();
+	}
+	observe() {
+		this.callback([{isIntersecting: true}]);
+	}
+}
+vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
 window.scrollTo = () => {};
 Element.prototype.scrollIntoView = () => {};
 window.matchMedia = (query) =>

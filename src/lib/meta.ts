@@ -15,7 +15,7 @@ export const homeMeta: PageMeta = {
 	path: '/',
 	title: 'Khesir | Software and art',
 	description:
-		"I'm AJ, or Khesir online. I build software, make art for a living, and I'm growing into technical art.",
+		"I'm AJ, Khesir online. I build software and games, and make game art assets and game UI designs for a living.",
 	image: HOME_IMAGE,
 };
 

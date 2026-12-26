@@ -30,7 +30,9 @@ export const Layout = () => {
 			<div className="relative flex min-h-screen flex-col">
 				<Header />
 				<main id="main" ref={main} tabIndex={-1} className="flex-1">
-					<Outlet />
+					<div key={pathname} className="page-in">
+						<Outlet />
+					</div>
 				</main>
 				<Footer />
 				<ConsentBar />
