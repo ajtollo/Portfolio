@@ -20,6 +20,7 @@
     {"source": "/recommendations", "destination": "/#experience", "permanent": true},
     {"source": "/services", "destination": "/#contact", "permanent": true},
     {"source": "/guest-book", "destination": "/#contact", "permanent": true},
+    {"source": "/guest-chat", "destination": "/#contact", "permanent": true},
     {"source": "/about/:path*", "destination": "/", "permanent": true},
     {"source": "/skillset", "destination": "/", "permanent": true},
     {"source": "/blogs/:path*", "destination": "/", "permanent": true},
