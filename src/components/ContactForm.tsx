@@ -1,6 +1,7 @@
 import {useState, type FormEvent} from 'react';
 import {EMAIL, MAILTO} from '../data/links';
 import {sendMessage} from '../lib/supabase';
+import {Arrow} from './Icons';
 
 type Status = 'idle' | 'sending' | 'sent' | 'busy' | 'failed';
 
@@ -29,8 +30,8 @@ export const ContactForm = () => {
 	};
 
 	return (
-		<form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
-			<label className="grid gap-1.5">
+		<form onSubmit={onSubmit} className="grid sm:grid-cols-2">
+			<label className="cell">
 				Name
 				<input
 					name="name"
@@ -38,10 +39,10 @@ export const ContactForm = () => {
 					maxLength={100}
 					pattern=".*\S.*"
 					autoComplete="name"
-					className="field"
+					placeholder="Your name"
 				/>
 			</label>
-			<label className="grid gap-1.5">
+			<label className="cell">
 				Email
 				<input
 					name="email"
@@ -50,30 +51,35 @@ export const ContactForm = () => {
 					maxLength={254}
 					pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
 					autoComplete="email"
-					className="field"
+					placeholder="you@example.com"
 				/>
 			</label>
-			<label className="grid gap-1.5 sm:col-span-2">
+			<label className="cell sm:col-span-2">
 				Message
 				<textarea
 					name="message"
 					required
 					maxLength={4000}
-					rows={5}
-					className="field resize-y"
+					rows={6}
+					placeholder="What would you like to make?"
+					className="resize-y"
 				/>
 			</label>
 			<label className="hidden" aria-hidden="true">
 				Website
 				<input name="website" tabIndex={-1} autoComplete="off" />
 			</label>
-			<div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:col-span-2">
+			<div className="flex flex-wrap items-center gap-x-5 gap-y-3 px-3 pt-7 sm:col-span-2 md:px-6">
 				<button
 					type="submit"
 					disabled={status === 'sending'}
-					className="button button-main disabled:opacity-60"
+					className="group button w-full gap-2.5 border-contact bg-contact font-medium text-background hover:border-text hover:bg-text disabled:opacity-60 sm:w-auto"
 				>
 					{status === 'sending' ? 'Sending…' : 'Send message'}
+					<Arrow
+						to="right"
+						className="transition-transform group-hover:translate-x-1"
+					/>
 				</button>
 				<p role="status" className="text-text-muted">
 					{status === 'sent' && 'Thanks, your message was sent.'}

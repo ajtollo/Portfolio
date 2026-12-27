@@ -1,4 +1,6 @@
 const PATHS = {
+	check: 'M4 10.5l4 4 8-9',
+	copy: 'M7.5 7.5h8.5v8.5H7.5zM12.5 7.5V4H4v8.5h3.5',
 	left: 'M16 10H4M4 10l5-5M4 10l5 5',
 	right: 'M4 10h12M16 10l-5-5M16 10l-5 5',
 	pause: 'M7.5 5v10M12.5 5v10',
