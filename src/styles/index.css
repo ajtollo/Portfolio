@@ -14,6 +14,7 @@
 	--line: #2c2d30;
 	--image-empty: #1c1d1f;
 	--grid: #222326;
+	--field: #6b6c72;
 	--available: #5ccb7f;
 	--tech: #ffa63d;
 	--art: #ff8fb5;
@@ -36,6 +37,7 @@
 	--line: #dcdcda;
 	--image-empty: #e7e7e5;
 	--grid: #e4e4e1;
+	--field: #85868a;
 	--available: #2e9e54;
 	--tech: #a85b00;
 	--art: #c2346f;
@@ -97,8 +99,29 @@
 		@apply border-tech bg-tech text-background hover:border-text hover:bg-text;
 	}
 
-	.field {
-		@apply w-full rounded-lg border border-line bg-background px-4 py-3 text-small text-text placeholder:text-text-muted hover:border-text-muted;
+	/* A cell of the contact form. The whole cell is the label, so all of it
+	   can be clicked, and its line fills with colour while you type. */
+	.cell {
+		@apply relative flex cursor-text flex-col gap-2 px-3 pb-5 pt-5 text-text-muted transition-colors focus-within:text-contact hover:bg-image-empty md:px-6;
+	}
+
+	.cell::before,
+	.cell::after {
+		content: '';
+		@apply absolute inset-x-3 bottom-0 h-px bg-field md:inset-x-6;
+	}
+
+	.cell::after {
+		@apply h-0.5 origin-left scale-x-0 bg-contact transition-transform duration-500 ease-out;
+	}
+
+	.cell:focus-within::after {
+		@apply scale-x-100;
+	}
+
+	.cell > input,
+	.cell > textarea {
+		@apply w-full bg-transparent text-body text-text outline-none placeholder:text-text-muted;
 	}
 }
 

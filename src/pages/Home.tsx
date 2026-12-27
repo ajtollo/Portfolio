@@ -1,5 +1,6 @@
 import {Fragment, type CSSProperties} from 'react';
 import {Link} from 'react-router-dom';
+import {Availability} from '../components/Availability';
 import {Carousel} from '../components/Carousel';
 import {ContactSection} from '../components/ContactSection';
 import {GridRow} from '../components/GridLines';
@@ -58,13 +59,7 @@ export const Home = () => {
 						))}
 					</h1>
 					<div className="flex flex-col gap-1 text-body lg:flex-row lg:gap-7">
-						<p className="flex gap-2.5">
-							<span
-								className="pulse relative mt-[9.5px] size-2 shrink-0 rounded-full bg-available"
-								aria-hidden="true"
-							/>
-							Open for commissions, part-time and freelance work
-						</p>
+						<Availability />
 						<p className="text-text-muted">Davao · GMT+8</p>
 						<p className="flex flex-wrap gap-x-6 pt-2 lg:gap-7 lg:pt-0">
 							{RESUME_URL && (

@@ -14,6 +14,7 @@ export default {
 			line: color('line'),
 			'image-empty': color('image-empty'),
 			grid: color('grid'),
+			field: color('field'),
 			available: color('available'),
 			tech: color('tech'),
 			art: color('art'),
